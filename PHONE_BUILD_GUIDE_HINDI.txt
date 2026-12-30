@@ -1,0 +1,25 @@
+PHONE SE APK BUILD KARNE KA AASAN TARIKA (GitHub Actions)
+
+1. ZIP ko phone me download karke extract kar lo.
+2. Browser me https://github.com kholkar account banao/login karo.
+3. New repository banao; naam FF-MAX-Panel rakho; Public ya Private koi bhi.
+4. Repository me Add file > Upload files se extracted project ke ANDAR ke sab files upload karo.
+   Dhyan: .github folder bhi upload hona chahiye. Agar mobile site hidden folders nahi dikhati,
+   GitHub app/browser desktop mode ya github.dev editor use karke .github/workflows/build-apk.yml add karo.
+5. Commit changes karo.
+6. Repository ke Actions tab me "Build FF MAX Panel APK" workflow kholo.
+7. Run workflow dabao (ya main branch par push ke baad build automatic start hoga).
+8. Build green/success ho jaaye to run ke page ke neeche Artifacts me
+   FF-MAX-Panel-debug-APK download karo.
+9. ZIP artifact extract karo. app-debug.apk install karo. Android prompt aaye to
+   browser/file manager ke liye "Install unknown apps" permission allow karni pad sakti hai.
+
+Demo login:
+Username: player
+Password: ffmax123
+
+Zaroori:
+- Is project ka APK yahan compile/test nahi hua. GitHub Actions par build hoga.
+- Yeh unofficial companion app hai, Garena se affiliated nahi.
+- Game files, memory, anti-cheat ya online match behavior ko modify nahi karta.
+- Demo login local hardcoded hai; real secure account system nahi.

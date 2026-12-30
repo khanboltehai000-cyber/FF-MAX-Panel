@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>FF MAX | Gaming Panel</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--red:#ff3038;--muted:#9b9b9b;--line:#303030}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#3a090c 0,#111 35%,#080808 75%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;min-height:100vh}
+.wrap{max-width:480px;margin:auto;padding:22px 17px 36px}.brand{text-align:center;margin:20px 0 28px}.logo{width:66px;height:66px;border:2px solid var(--red);border-radius:20px;display:grid;place-items:center;margin:auto;color:var(--red);font-size:27px;font-weight:900;box-shadow:0 0 28px #ff303833}.brand h1{font-size:24px;letter-spacing:2px;margin:12px 0 3px}.brand p{color:var(--muted);font-size:11px;letter-spacing:3px;margin:0}
+.card{background:linear-gradient(145deg,#1b1b1b,#111);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 14px 35px #0008;margin-bottom:15px}
+h2{font-size:17px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 18px}
+label{display:block;color:#bbb;font-size:12px;margin:13px 0 7px}input{width:100%;background:#090909;border:1px solid #393939;border-radius:11px;padding:14px;color:#fff;font-size:15px;outline:none}input:focus{border-color:var(--red)}
+button{border:0;border-radius:11px;padding:13px 15px;background:var(--red);color:#fff;font-weight:800;font-size:13px;letter-spacing:.5px;width:100%;cursor:pointer}button.secondary{background:#252525;border:1px solid #444}button:active{transform:scale(.985)}
+.note{font-size:11px;color:#999;line-height:1.5;margin-top:13px}.error{color:#ff7277;font-size:12px;min-height:18px;margin-top:8px}
+.hidden{display:none!important}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px}.tag{font-size:10px;color:#ff777c;border:1px solid #6e2528;background:#301113;padding:6px 9px;border-radius:30px;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.stat{background:#111;border:1px solid var(--line);border-radius:14px;padding:14px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:20px;margin-top:6px}.stat em{font-style:normal;color:#aaa;font-size:10px}
+.section-title{font-size:12px;color:#aaa;letter-spacing:1.5px;margin:21px 2px 10px}.action{display:flex;align-items:center;gap:12px;background:#151515;border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:9px}.ico{width:38px;height:38px;border-radius:11px;background:#341316;color:#ff5b61;display:grid;place-items:center;font-weight:900;font-size:17px}.action .txt{flex:1}.action b{font-size:13px}.action small{display:block;color:#999;font-size:10px;margin-top:3px}.action button{width:auto;padding:9px 12px;font-size:10px}
+.range{width:100%;accent-color:var(--red);padding:0}.value{float:right;color:#ff777c;font-weight:800}.footer{text-align:center;color:#666;font-size:10px;margin-top:24px;line-height:1.6}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#262626;border:1px solid #555;border-radius:12px;padding:12px 16px;font-size:12px;box-shadow:0 8px 30px #000b;max-width:90%;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="logo">FF</div><h1>MAX PANEL</h1><p>GAMING COMPANION</p></div>
+
+  <section id="login" class="card">
+    <h2>Welcome back</h2><p class="sub">Sign in to open your personal panel</p>
+    <label for="username">USERNAME</label><input id="username" autocomplete="username" placeholder="Enter username">
+    <label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter password">
+    <div style="height:15px"></div><button id="loginBtn">LOGIN</button>
+    <div id="loginError" class="error"></div>
+    <p class="note">Demo access for this offline starter: <b>player</b> / <b>ffmax123</b>. This is a local demo login, not secure account authentication. No sign-up option is included.</p>
+  </section>
+
+  <main id="dashboard" class="hidden">
+    <div class="top"><div><b>PLAYER DASHBOARD</b><div style="font-size:11px;color:#999;margin-top:3px">Welcome, <span id="playerName">PLAYER</span></div></div><span class="tag">● LOCAL MODE</span></div>
+    <div class="grid">
+      <div class="stat"><small>NETWORK STATUS</small><strong id="net">Checking…</strong><em id="netHint">Device connection</em></div>
+      <div class="stat"><small>BATTERY</small><strong id="battery">—</strong><em id="batteryHint">Battery level</em></div>
+      <div class="stat"><small>DEVICE</small><strong id="device">Android</strong><em>Browser device info</em></div>
+      <div class="stat"><small>DISPLAY</small><strong id="display">—</strong><em>Screen resolution</em></div>
+    </div>
+
+    <div class="section-title">GAME</div>
+    <div class="action"><div class="ico">▶</div><div class="txt"><b>Launch Free Fire MAX</b><small>Opens the installed game if Android allows it</small></div><button id="launch">OPEN</button></div>
+    <div class="action"><div class="ico">⌁</div><div class="txt"><b>Connection check</b><small>Basic internet reachability check</small></div><button id="checkNet">CHECK</button></div>
+
+    <div class="section-title">QUICK TUNING NOTES</div>
+    <div class="card" style="padding:16px">
+      <div style="font-size:13px;font-weight:700">Sensitivity preset <span class="tag" style="float:right">LOCAL GUIDE</span></div>
+      <p class="note">Use these as starting points only; adjust in the game's own settings to match your device and control style.</p>
+      <label>General <span class="value" id="v1">95</span></label><input class="range" id="r1" type="range" min="0" max="200" value="95">
+      <label>Red Dot <span class="value" id="v2">90</span></label><input class="range" id="r2" type="range" min="0" max="200" value="90">
+      <label>2x Scope <span class="value" id="v3">85</span></label><input class="range" id="r3" type="range" min="0" max="200" value="85">
+      <label>4x Scope <span class="value" id="v4">75</span></label><input class="range" id="r4" type="range" min="0" max="200" value="75">
+      <label>Sniper Scope <span class="value" id="v5">50</span></label><input class="range" id="r5" type="range" min="0" max="200" value="50">
+      <label>Free Look <span class="value" id="v6">80</span></label><input class="range" id="r6" type="range" min="0" max="200" value="80">
+      <div style="height:12px"></div><button class="secondary" id="reset">RESET PRESET</button>
+    </div>
+
+    <div class="section-title">DEVICE TIPS</div>
+    <div class="action"><div class="ico">▣</div><div class="txt"><b>Before playing</b><small>Close unused apps and keep enough free storage.</small></div></div>
+    <div class="action"><div class="ico">☼</div><div class="txt"><b>Stable gameplay</b><small>Use a stable Wi‑Fi/mobile connection; avoid downloads while playing.</small></div></div>
+    <button class="secondary" id="logout">LOG OUT</button>
+  </main>
+  <div class="footer">Unofficial companion UI • Not affiliated with Garena.<br>Does not modify the game, inject code, or read live in-game FPS/ping.</div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2600)}
+$('loginBtn').addEventListener('click',()=>{
+ const u=$('username').value.trim(),p=$('password').value;
+ if(u==='player'&&p==='ffmax123'){$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('playerName').textContent=u.toUpperCase();loadInfo();}
+ else $('loginError').textContent='Incorrect login. Use the demo credentials shown below.';
+});
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
+function loadInfo(){
+ $('net').textContent=navigator.onLine?'ONLINE':'OFFLINE';$('netHint').textContent=navigator.onLine?'Internet connection detected':'No network connection';
+ $('device').textContent=/Android/i.test(navigator.userAgent)?'Android':'Device';
+ $('display').textContent=screen.width+' × '+screen.height;
+ if(navigator.getBattery){navigator.getBattery().then(b=>{const update=()=>{$('battery').textContent=Math.round(b.level*100)+'%';$('batteryHint').textContent=b.charging?'Charging':'Not charging'};update();b.addEventListener('levelchange',update);b.addEventListener('chargingchange',update)}).catch(()=>{$('battery').textContent='N/A'})}else $('battery').textContent='N/A';
+}
+window.addEventListener('online',()=>{$('net').textContent='ONLINE';$('netHint').textContent='Internet connection detected'});
+window.addEventListener('offline',()=>{$('net').textContent='OFFLINE';$('netHint').textContent='No network connection'});
+$('launch').addEventListener('click',()=>{location.href='intent://#Intent;package=com.dts.freefiremax;end';setTimeout(()=>toast('If the game did not open, install/update Free Fire MAX and try again.'),900)});
+$('checkNet').addEventListener('click',async()=>{const b=$('checkNet');b.textContent='WAIT';try{const t=Date.now();await fetch('https://www.google.com/generate_204?ts='+t,{mode:'no-cors',cache:'no-store'});toast('Internet request sent. This is not the game server ping.')}catch(e){toast('Could not complete the connection check.')}finally{b.textContent='CHECK'}});
+for(let i=1;i<=6;i++)$('r'+i).addEventListener('input',e=>$('v'+i).textContent=e.target.value);
+$('reset').addEventListener('click',()=>{[95,90,85,75,50,80].forEach((v,i)=>{$('r'+(i+1)).value=v;$('v'+(i+1)).textContent=v});toast('Preset reset')});
+$('logout').addEventListener('click',()=>{$('dashboard').classList.add('hidden');$('login').classList.remove('hidden');$('password').value='';$('loginError').textContent=''});
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body>
+</html>
