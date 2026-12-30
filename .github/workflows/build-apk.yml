@@ -1,4 +1,4 @@
-
+here
 name: Build SK PANEL V1 APK
 
 on:
@@ -29,6 +29,9 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Install Pillow
+        run: python3 -m pip install Pillow
+
       - name: Prepare Android files
         shell: bash
         run: |
@@ -47,46 +50,96 @@ jobs:
           cp icon-192.png app/src/main/assets/icons/
           cp icon-512.png app/src/main/assets/icons/
 
-          # Create launcher icons from your photo
-          test -f sk-panel-photo.jpg
-          for item in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
-            density="${item%%:*}"
-            size="${item##*:}"
-            mkdir -p "app/src/main/res/mipmap-$density"
-            convert sk-panel-photo.jpg \
-              -resize "${size}x${size}^" \
-              -gravity center -extent "${size}x${size}" \
-              "app/src/main/res/mipmap-$density/ic_launcher.png"
-          done
+          # Check uploaded photo
+          if [ ! -f sk-panel-photo.jpg ]; then
+            echo "ERROR: sk-panel-photo.jpg not found in repository root"
+            exit 1
+          fi
 
-          # Set app name and icon in Android manifest
+          # Generate Android launcher icons
+          python3 - <<'PY'
+          from PIL import Image, ImageOps
+          import os
+
+          photo = Image.open("sk-panel-photo.jpg").convert("RGB")
+
+          sizes = {
+              "mdpi": 48,
+              "hdpi": 72,
+              "xhdpi": 96,
+              "xxhdpi": 144,
+              "xxxhdpi": 192
+          }
+
+          for density, size in sizes.items():
+              folder = f"app/src/main/res/mipmap-{density}"
+              os.makedirs(folder, exist_ok=True)
+
+              icon = ImageOps.fit(
+                  photo,
+                  (size, size),
+                  method=Image.Resampling.LANCZOS
+              )
+
+              icon.save(f"{folder}/ic_launcher.png", "PNG")
+
+          print("Launcher icons created successfully")
+          PY
+
+          # Update Android manifest
           python3 - <<'PY'
           import re
+
           path = "app/src/main/AndroidManifest.xml"
+
           with open(path, encoding="utf-8") as f:
               data = f.read()
 
           def update_application(match):
               tag = match.group(0)
-              tag = re.sub(r'\s+android:label="[^"]*"', '', tag)
-              tag = re.sub(r'\s+android:icon="[^"]*"', '', tag)
-              tag = tag[:-1] + ' android:label="@string/app_name" android:icon="@mipmap/ic_launcher">'
-              return tag
 
-          data, count = re.subn(r'<application\b[^>]*>', update_application, data, count=1)
+              tag = re.sub(
+                  r'\s+android:label="[^"]*"',
+                  '',
+                  tag
+              )
+
+              tag = re.sub(
+                  r'\s+android:icon="[^"]*"',
+                  '',
+                  tag
+              )
+
+              return (
+                  tag[:-1]
+                  + ' android:label="@string/app_name"'
+                  + ' android:icon="@mipmap/ic_launcher">'
+              )
+
+          data, count = re.subn(
+              r'<application\b[^>]*>',
+              update_application,
+              data,
+              count=1
+          )
+
           if count != 1:
-              raise SystemExit("Application tag not found in AndroidManifest.xml")
+              raise SystemExit("ERROR: Application tag not found")
 
           with open(path, "w", encoding="utf-8") as f:
               f.write(data)
+
+          print("Android app branding updated")
           PY
 
+          # Set app name
           cat > app/src/main/res/values/app_name.xml <<'EOF'
           <resources>
               <string name="app_name">SK PANEL V1</string>
           </resources>
           EOF
 
+          # Android app configuration
           printf '%s\n' \
             "plugins {" \
             "    id 'com.android.application'" \
